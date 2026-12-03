@@ -21,6 +21,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `.checksumignore` header: `*` matches across directories (it becomes `.*`, which also
+  matches `/`); the header claimed "within a filename/directory" (oehrlis/oradba#236)
+
 - **Template Tests**
   - Added tests to verify hook example files exist
   - Added packaging test assertions that `etc/env.sh` and `etc/aliases.sh` are included in built tarballs

@@ -7,10 +7,15 @@
 #   - One pattern per line
 #   - Lines starting with # are comments
 #   - Empty lines are ignored
+#   - Each pattern is matched against the whole path relative to the
+#     extension root
 #   - Supports glob patterns:
-#     * matches any characters within a filename/directory
-#     ? matches exactly one character
-#   - Patterns ending with / match directory contents
+#     * matches any characters INCLUDING /, so it crosses directories:
+#       *.key excludes key files at any depth, etc/*.env also etc/sub/x.env
+#     ? matches exactly one character (also /)
+#   - Patterns ending with / match that directory at the extension root
+#     (tmp/ excludes tmp/x, not sub/tmp/x)
+#   - To exclude a file in one directory only, name it explicitly
 #
 # Default Exclusions (always applied):
 #   .extension       - Metadata file (may be modified by tools)
